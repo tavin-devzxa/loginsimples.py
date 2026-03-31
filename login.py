@@ -33,7 +33,7 @@ def limpar_campos():
 
 
 def mostrar_senha():
-    if campo_senha.get('show') == '*':
+    if campo_senha.cget('show') == '*':
         campo_senha.configure(show='')
         botao_mostrar.configure(text='Ocultar senha')
     else:
@@ -72,21 +72,9 @@ def verificar_login():
 
     else:
         feed.configure(text='Login realizado com sucesso!', text_color='green')
+    webbrowser.open('https://www.youtube.com/watch?v=dQw4w9WgXcQ')
 
 
-def link_secreto():
-    usuario, senha, idade = pegar_dados()
-    idade_int = validar_idade(idade)
-
-    if (
-        usuario == usuario_crt
-        and senha == senha_crt
-        and idade_int is not None
-        and idade_int >= idade_crt
-    ):
-        webbrowser.open('https://www.youtube.com/watch?v=dQw4w9WgXcQ')
-    else:
-        feed.configure(text='Acesso negado ao conteúdo secreto', text_color='red')
 
 
 # interface
@@ -119,7 +107,7 @@ botao_mostrar.pack(pady=5)
 # Botões
 ctk.CTkButton(frame, text='Login', command=verificar_login).pack(pady=10)
 ctk.CTkButton(frame, text='Limpar campos', command=limpar_campos).pack(pady=5)
-ctk.CTkButton(frame, text='Área secreta', command=link_secreto).pack(pady=15)
+
 
 # Feedback
 feed = ctk.CTkLabel(frame, text='')
