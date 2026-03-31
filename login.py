@@ -71,10 +71,8 @@ def verificar_login():
         feed.configure(text='Idade não permitida', text_color='red')
 
     else:
-        feed.configure(text='Login realizado com sucesso!', text_color='green')
-    webbrowser.open('https://www.youtube.com/watch?v=dQw4w9WgXcQ')
-
-
+        feed.configure(text="Login realizado!\nRedirecionando...", text_color='green')
+        app.after(2000, lambda: webbrowser.open('https://www.youtube.com/watch?v=dQw4w9WgXcQ')) ##adicionado delay ao clicar no botão "login"
 
 
 # interface
