@@ -15,7 +15,37 @@ app.title('Sistema de Login')
 app.geometry('500x720')
 app.minsize(350, 420)
 
+cadastro = ctk.CTk()
+cadastro.title('Cadastro')
+cadastro.geometry('500x720')
+cadastro.minsize(350, 420)
+
 #funções
+
+def janela_cadastro():
+    cadastro = ctk.CTkToplevel(app)
+    cadastro.title('Cadastro')
+    cadastro.geometry('500x720')
+    cadastro.minsize(350, 420)
+
+    frame_cadastro = ctk.CTkFrame(cadastro, corner_radius=12)
+    frame_cadastro.pack(pady=20, fill='both', expand=True)
+
+    ctk.CTkLabel(frame_cadastro, text='Tela de Cadastro', font=('Arial', 20, 'bold')).pack(pady=15)
+
+    ctk.CTkLabel(frame_cadastro, text='Novo usuário:').pack(pady=(10, 5))
+    novo_usuario = ctk.CTkEntry(frame_cadastro, placeholder_text='Digite seu usuário')
+    novo_usuario.pack(pady=5)
+
+    ctk.CTkLabel(frame_cadastro, text='Nova senha:').pack(pady=(10, 5))
+    nova_senha = ctk.CTkEntry(frame_cadastro, placeholder_text='Digite sua senha', show='*')
+    nova_senha.pack(pady=5)
+
+    ctk.CTkLabel(frame_cadastro, text='Idade:').pack(pady=(10, 5))
+    nova_idade = ctk.CTkEntry(frame_cadastro, placeholder_text='Digite sua idade')
+    nova_idade.pack(pady=5)
+
+    ctk.CTkButton(frame_cadastro, text='Cadastrar').pack(pady=10)
 
 def pegar_dados():
     return (
@@ -106,6 +136,9 @@ botao_mostrar.pack(pady=5)
 ctk.CTkButton(frame, text='Login', command=verificar_login).pack(pady=10)
 ctk.CTkButton(frame, text='Limpar campos', command=limpar_campos).pack(pady=5)
 
+
+ctk.CTkLabel(frame, text='Caso não tenha conta\nClique no botão abaixo para realizar cadastro', font=('Arial', 20, 'bold')).pack(pady=10)
+ctk.CTkButton(frame, text='Realizar cadastro', command=janela_cadastro).pack(pady=10)
 
 # Feedback
 feed = ctk.CTkLabel(frame, text='')
